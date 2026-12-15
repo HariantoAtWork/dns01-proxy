@@ -78,47 +78,58 @@ function removeLocation(index: number) {
           <Trash :size="14" weight="regular" aria-hidden="true" />
         </UiButton>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2">
+      <div class="flex flex-col gap-2">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">
+          Source
+        </p>
         <UiField label="Path">
           <UiInput
             v-model="location.path"
             mono
           />
         </UiField>
-        <UiField label="Scheme">
-          <select
-            v-model="location.forwardScheme"
-            class="ui-input w-full border border-rule bg-paper px-3 py-2 text-sm"
-            style="border-radius: var(--radius-input)"
-          >
-            <option value="http">
-              http
-            </option>
-            <option value="https">
-              https
-            </option>
-          </select>
-        </UiField>
-        <UiField label="Forward Host">
-          <UiInput
-            v-model="location.forwardHost"
-            mono
-            @paste="pasteForwardTarget(location, $event)"
-            @blur="blurLocationForward(location)"
-          />
-        </UiField>
-        <UiField label="Port" :hint="`empty → ${defaultForwardPort(location.forwardScheme)}`">
-          <input
-            v-model.number="location.forwardPort"
-            type="number"
-            min="1"
-            max="65535"
-            :placeholder="String(defaultForwardPort(location.forwardScheme))"
-            class="ui-input w-full border border-rule bg-paper px-3 py-2 font-mono text-sm"
-            style="border-radius: var(--radius-input)"
-            @paste="pasteForwardTarget(location, $event)"
-          >
-        </UiField>
+      </div>
+
+      <div class="flex flex-col gap-2 border-t border-rule pt-3">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">
+          Target
+        </p>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <UiField label="Scheme">
+            <select
+              v-model="location.forwardScheme"
+              class="ui-input w-full border border-rule bg-paper px-3 py-2 text-sm"
+              style="border-radius: var(--radius-input)"
+            >
+              <option value="http">
+                http
+              </option>
+              <option value="https">
+                https
+              </option>
+            </select>
+          </UiField>
+          <UiField label="Forward Host">
+            <UiInput
+              v-model="location.forwardHost"
+              mono
+              @paste="pasteForwardTarget(location, $event)"
+              @blur="blurLocationForward(location)"
+            />
+          </UiField>
+          <UiField label="Port" :hint="`empty → ${defaultForwardPort(location.forwardScheme)}`">
+            <input
+              v-model.number="location.forwardPort"
+              type="number"
+              min="1"
+              max="65535"
+              :placeholder="String(defaultForwardPort(location.forwardScheme))"
+              class="ui-input w-full border border-rule bg-paper px-3 py-2 font-mono text-sm"
+              style="border-radius: var(--radius-input)"
+              @paste="pasteForwardTarget(location, $event)"
+            >
+          </UiField>
+        </div>
       </div>
     </div>
   </div>
