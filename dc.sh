@@ -16,7 +16,7 @@ Usage: ./dc.sh <command>
   restart            down + up
   logs               Follow dns01-proxy logs
 
-  dev                Hot-reload Nuxt (_dev.yml)
+  dev                Hot-reload Nuxt (_dev.yml + optional _dev.override.yml)
   dev-down           Stop _dev.yml
   dev-restart        dev-down + dev
 
@@ -68,6 +68,15 @@ macvlan_compose() {
   compose_with_override _macvlan.yml "$@"
 }
 
+# Hot-reload dev stack: _dev.yml plus the optional _dev.override.yml.
+dev_compose() {
+  local -a args=(-f _dev.yml)
+  if [[ -f _dev.override.yml ]]; then
+    args+=(-f _dev.override.yml)
+  fi
+  docker compose "${args[@]}" "$@"
+}
+
 cmd="${1:-}"
 if [[ -z "$cmd" || "$cmd" == "-h" || "$cmd" == "--help" || "$cmd" == "help" ]]; then
   usage
@@ -96,14 +105,14 @@ case "$cmd" in
     docker compose logs -f dns01-proxy "$@"
     ;;
   dev)
-    docker compose -f _dev.yml up -d --build "$@"
+    dev_compose up -d --build "$@"
     ;;
   dev-down)
-    docker compose -f _dev.yml down "$@"
+    dev_compose down "$@"
     ;;
   dev-restart)
-    docker compose -f _dev.yml down "$@"
-    docker compose -f _dev.yml up -d --build "$@"
+    dev_compose down "$@"
+    dev_compose up -d --build "$@"
     ;;
   vps)
     vps_compose up -d "$@"
